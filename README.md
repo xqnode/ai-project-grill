@@ -1,9 +1,9 @@
 # ai-project-grill
 
 > **你用 AI 写完了项目，但面试官追问三句就露馅？**
-> 指向你的本地代码库，5 分钟拿到：**8 维毕设味体检报告 + 基于代码事实的简历改写 + 面试官 3 层连环拷打**。
+> 指向你的本地代码库，5 分钟拿到：**8 维 AI 工程体检 + 双难度面试官 3 层连环拷打 + 一键打开的交互式 HTML 复盘报告**。
 
-面向在校生与准初级 AI 应用开发求职者——**提问时像真实面试官（不念文件名、不报行号），纠偏时亮出本地源码当“测谎仪”**，考前帮你把牛皮戳破、把短板补齐。
+面向校招、实习与转岗 AI 应用开发求职者——**提问时像真实面试官（不念文件名、不报行号），纠偏时亮出本地源码当“测谎仪”**，考前帮你把牛皮戳破、把短板补齐。
 
 <p align="center">
   <picture>
@@ -14,13 +14,21 @@
 
 ---
 
-## 一、核心解决什么问题
+## 一、核心能力（v0.2）
 
 | 常见困境 | `ai-project-grill` 怎么帮你解决 |
 | :--- | :--- |
-| 用 AI 糊完项目，看着能跑但一问架构全是坑 | **8 维反毕设味体检**：从工具容错、RAG 无命中兜底、持久化、流式与人工确认、评测、安全底线逐项核查，每条锚定真实 `文件:行号` |
-| 简历只会写“接入大模型实现智能问答”，初筛直接被刷 | **基于真实代码的简历改写**：把功能罗列改成工程叙事，**严禁编造百分比**，缺实测数据时明确标注补测动作 |
-| 背了八股但不会结合自己项目答二面/三面深挖 | **面试官 3 层连环拷打**：L1 选型 → L2 异常与边界 → L3 评测与成本；先让你答、不提前剧透，卡壳收窄方向，复盘留痕至 `~/.project-grill/` |
+| 用 AI 糊完项目，看着能跑但一问架构全是坑 | **确定性静态预检 + 8 维 AI 工程体检**：内置纯标准库 `prescan.py` 1 秒抓出硬编码密钥（脱敏报行号）、裸 `json.loads`、无上限 `while True`、SQL 拼接、`print` 代替 logging 与缺 `.env.example` 等，大幅减少小模型行号幻觉 |
+| 简历只会写“接入大模型实现智能问答”，初筛直接被刷 | **基于真实代码的简历改写**：严格隔离「当前代码真实可写」与「`[暂不可写·需先改代码]`」，**严禁编造百分比**，缺实测数据明确标注补测方法 |
+| 背了八股但不会结合自己项目答二面/三面深挖 | **双难度面试官 3 层拷打 + 3 分钟口述逐字稿**：支持「校招/实习标准面」与「大厂二面压力面（冷面追问并发/幻觉/成本，测谎仪零容忍）」；收口生成不吹牛的 3 分钟项目介绍口述逐字稿 |
+| 终端对话翻几屏就找不到重点，考前不知先改哪 | **单文件交互式 HTML 复盘报告**：自动落盘 `~/.project-grill/<项目名>/report.html`（零外部依赖、亮/暗切换）：含纯 SVG 8 维雷达图、面试通过率评级、红底「源码测谎仪翻车实录」卡片、两栏一键复制简历与考前 3 天抢救清单 |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/report-dark.png" />
+    <img src="assets/report-light.png" alt="ai-project-grill v0.2 交互式 HTML 复盘报告预览：含通过率评级、纯 SVG 8 维雷达图、8 维体检明细与红底源码测谎仪翻车实录卡片" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -49,11 +57,17 @@ git clone https://github.com/xqnode/ai-project-grill.git
 | **WorkBuddy** | 复制 `skills/project-grill` 到 `~/.workbuddy/skills/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`）；或在「技能管理 → 导入本地技能包」导入 | 刷新技能后直接对话触发 |
 | **Claude Code / Codex / Cursor / Antigravity** | 复制 `skills/project-grill` 到 `~/.agents/skills/` 或 `~/.claude/skills/` | 输入 `/project-grill` 或直接对话触发 |
 
-### 方式 3：单文件降级规则（不支持 Skill 目录的工具 / 网页端）
+### 方式 3：独立命令行快速预检 / 单文件规则降级
 
-如果当前工具暂不支持 `SKILL.md` 目录，直接复制 [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) 粘贴到项目规则文件或对话开头即可使用。
+- **直接运行本地静态预检**（仅需 Python 3.10+，零第三方依赖）：
 
-> **隐私与只读承诺**：本技能严格禁止读取 `.env*` 与私钥文件；若源码中存在硬编码密钥，仅报 `文件:行号` 且绝不回显密钥原文；绝不修改你的项目代码或 `.gitignore`，复盘日志仅写入 `~/.project-grill/<项目名>/log.md`。
+```bash
+python skills/project-grill/scripts/prescan.py /path/to/your-project --pretty
+```
+
+- **单文件降级规则**：如果当前工具暂不支持 `SKILL.md` 目录，直接复制 [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) 粘贴到项目规则文件或对话开头即可使用。
+
+> **隐私与只读承诺**：本技能严格禁止读取 `.env*` 与私钥文件；若源码中存在硬编码密钥，仅报 `文件:行号` 且绝不回显密钥原文；绝不修改你的项目代码或 `.gitignore`，所有 JSON、`log.md` 与 `report.html` 仅写入 `~/.project-grill/<项目名>/`。
 
 ---
 
@@ -72,7 +86,7 @@ git clone https://github.com/xqnode/ai-project-grill.git
 
 - **完整工程化实战对照**：[校园课程智能助手（含鉴权、持久化、SSE、RAG 与多轮澄清）](https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)
 
-| 体检维度 | 常见毕设味信号 | 延伸参考 |
+| 体检维度 | 常见 Demo 味信号 | 延伸参考 |
 | :--- | :--- | :--- |
 | 1. 核心 AI 链路深度 | 单个接口裸调一次大模型 | [Agent 架构高频题](https://ai.codenice.cn/interview?module=agent_arch&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
 | 2. 输出解析与工具容错 | 裸 `json.loads`、无 `max_steps` 死循环 | [Tool Calling 专项题](https://ai.codenice.cn/interview?module=tool_calling&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
