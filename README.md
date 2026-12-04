@@ -26,13 +26,21 @@
 
 ## 二、快速安装与使用
 
-本仓库遵循标准 `SKILL.md` 技能目录格式，**原生兼容国内主流 AI 客户端（Trae / WorkBuddy / DeepSeek Harness）**及常见 Coding Agent。先克隆仓库：
+### 方式 1：一行命令安装（推荐）
+
+```bash
+npx skills add xqnode/ai-project-grill
+```
+
+需要跨所有项目全局生效可追加 `-g`（`npx skills add xqnode/ai-project-grill -g`）。安装后在你的项目目录对话窗口中输入 `/project-grill` 即可触发。
+
+### 方式 2：手动克隆或客户端界面导入（Trae / WorkBuddy / DeepSeek Harness）
+
+如果没有 Node.js 环境，或偏好按客户端目录手动放置，先克隆仓库：
 
 ```bash
 git clone https://github.com/xqnode/ai-project-grill.git
 ```
-
-### 方式 1：按你的客户端直接装 Skill（推荐）
 
 | 客户端 | 推荐安装路径 / 界面导入方式 | 触发方式 |
 | :--- | :--- | :--- |
@@ -41,7 +49,7 @@ git clone https://github.com/xqnode/ai-project-grill.git
 | **WorkBuddy** | 复制 `skills/project-grill` 到 `~/.workbuddy/skills/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`）；或在「技能管理 → 导入本地技能包」导入 | 刷新技能后直接对话触发 |
 | **Claude Code / Codex / Cursor / Antigravity** | 复制 `skills/project-grill` 到 `~/.agents/skills/` 或 `~/.claude/skills/` | 输入 `/project-grill` 或直接对话触发 |
 
-### 方式 2：单文件降级规则（不支持 Skill 目录的工具 / 网页端）
+### 方式 3：单文件降级规则（不支持 Skill 目录的工具 / 网页端）
 
 如果当前工具暂不支持 `SKILL.md` 目录，直接复制 [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) 粘贴到项目规则文件或对话开头即可使用。
 
