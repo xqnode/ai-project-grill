@@ -26,10 +26,10 @@
 2. 将 RAG 检索改为按标题/段落切分（如 `RecursiveCharacterTextSplitter`），并补齐检索为空时的显式拒答提示。
 3. 编写 15~20 条本地评测集（含正常查询、模糊日期、冲突预约、空检索），输出工具调用成功率与平均耗时基线。
 
-## 对应公开补救入口
-- 检索与知识落地（RAG）：[RAG 专项题库（公开区登录免费 33 题，其余会员）](https://ai.codenice.cn/interview?module=rag&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
-- 工程规范与安全底线：[接口与鉴权题库（后端方向）](https://ai.codenice.cn/interview?direction=backend&module=api_auth&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
-- 评测与可观测性：[AI 评估专项题（公开区登录免费 33 题，其余会员）](https://ai.codenice.cn/interview?module=evaluation&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
+## 延伸参考
+- 检索与知识落地（RAG）：[RAG 专项题库](https://ai.codenice.cn/interview?module=rag&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
+- 工程规范与安全底线：[接口与鉴权题库](https://ai.codenice.cn/interview?direction=backend&module=api_auth&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
+- 评测与可观测性：[AI 评估专项题](https://ai.codenice.cn/interview?module=evaluation&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
 
 ---
 

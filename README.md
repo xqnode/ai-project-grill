@@ -62,9 +62,9 @@ git clone https://github.com/xqnode/ai-project-grill.git
 
 如果你正在对照排查自己的 AI 项目，可以直接参考这份工程化满分对照与公开补救表：
 
-- **完整工程化免费实战对照**：[校园课程智能助手（含鉴权、持久化、SSE、RAG 与多轮澄清）](https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)（课程可免费跟学，首节笔记登录可读、后续笔记可 B 站三连解锁，完成版源码属会员权益）
+- **完整工程化实战对照**：[校园课程智能助手（含鉴权、持久化、SSE、RAG 与多轮澄清）](https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)
 
-| 体检维度 | 常见毕设味信号 | 公开补救参考（透明边界） |
+| 体检维度 | 常见毕设味信号 | 延伸参考 |
 | :--- | :--- | :--- |
 | 1. 核心 AI 链路深度 | 单个接口裸调一次大模型 | [Agent 架构高频题](https://ai.codenice.cn/interview?module=agent_arch&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
 | 2. 输出解析与工具容错 | 裸 `json.loads`、无 `max_steps` 死循环 | [Tool Calling 专项题](https://ai.codenice.cn/interview?module=tool_calling&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
@@ -75,8 +75,6 @@ git clone https://github.com/xqnode/ai-project-grill.git
 | 7. 工程规范与安全底线 | 源码硬编码密钥、无输入校验 | [AI 安全题库](https://ai.codenice.cn/interview?module=security&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) · [接口与鉴权](https://ai.codenice.cn/interview?direction=backend&module=api_auth&utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
 | 8. 业务真实感 | 传统 CRUD 旁边生硬贴聊天框 | [AI 工程基础与框架图文](https://ai.codenice.cn/tutorials?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill) |
 
-> 说明：站内题库 AI 方向公开区登录可免费完整练习 33 题，其余按会员权限开放。
-
 ---
 
 ## 关于与协议
@@ -84,4 +82,4 @@ git clone https://github.com/xqnode/ai-project-grill.git
 - **开源协议**：
   - 校验脚本与验收夹具（`scripts/`、`fixtures/`）：[MIT](LICENSE)
   - 规则文档、Skill 与示例（`skills/`、`prompts/`、`examples/`）：[CC-BY-4.0](LICENSE-DOCS)（欢迎传播与二次改编，请保留署名与本仓链接）
-- 本工具由青戈维护，更多免费与会员制 AI 应用开发实战及完整面试题库维护在青戈AI小栈（[ai.codenice.cn](https://ai.codenice.cn/tutorials?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)）。
+- 本工具由青戈维护，更多 AI 应用开发实战与工程面试题库见青戈AI小栈（[ai.codenice.cn](https://ai.codenice.cn/tutorials?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)）。
