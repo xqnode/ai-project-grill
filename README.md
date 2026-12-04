@@ -82,4 +82,4 @@ git clone https://github.com/xqnode/ai-project-grill.git
 - **开源协议**：
   - 校验脚本与验收夹具（`scripts/`、`fixtures/`）：[MIT](LICENSE)
   - 规则文档、Skill 与示例（`skills/`、`prompts/`、`examples/`）：[CC-BY-4.0](LICENSE-DOCS)（欢迎传播与二次改编，请保留署名与本仓链接）
-- 本工具由青戈维护，更多 AI 应用开发实战与工程面试题库见青戈AI小栈（[ai.codenice.cn](https://ai.codenice.cn/tutorials?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)）。
+- 本工具由青戈维护，更多 AI 应用开发实战与工程面试题库见青戈AI小栈（[ai.codenice.cn](https://ai.codenice.cn/?utm_source=github&utm_medium=readme&utm_campaign=ai_project_grill)）。
