@@ -302,6 +302,23 @@ def check_skill_scripts(errors: list[str]) -> None:
             errors.append("render_report.py fabricated numeric pass_rate when no dimensions were audited.")
         if render_mod._safe_slug("..") != "project" or render_mod._safe_slug("测试项目") != "测试项目":
             errors.append("render_report.py _safe_slug failed Chinese/traversal check.")
+
+        # Verify --project auto code_snippet extraction + secret scrubbing + .env block
+        with tempfile.TemporaryDirectory() as rtmp:
+            rproj = Path(rtmp) / "sample"
+            rproj.mkdir()
+            (rproj / "kb.py").write_text(
+                "line1\nAPI_KEY = 'sk-should-be-scrubbed-1234567890abcd'\ndef search():\n    return ''\n",
+                encoding="utf-8",
+            )
+            (rproj / ".env").write_text("SECRET=sk-env-must-never-be-read-999999\n", encoding="utf-8")
+            if render_mod.extract_code_snippet(rproj, ".env:L1-L2") != "":
+                errors.append("render_report.py extract_code_snippet read sensitive .env file!")
+            if render_mod.extract_code_snippet(rproj, "../kb.py:L1-L2") != "":
+                errors.append("render_report.py extract_code_snippet allowed path traversal!")
+            snip = render_mod.extract_code_snippet(rproj, "kb.py:L2-L4")
+            if "sk-should-be-scrubbed-1234567890abcd" in snip or "return ''" not in snip:
+                errors.append("render_report.py extract_code_snippet failed scrubbing or line extraction!")
     except Exception as exc:
         errors.append(f"render_report.py self-test failed: {exc}")
 

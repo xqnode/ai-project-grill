@@ -55,9 +55,10 @@
 - **第 4 幕 · 当前边界与演进规划（30s）**：坦诚说明尚未完善的短板及正在补测/优化的具体方案（化短板为工程成熟度加分项）。
 ```
 
-## 五、本地留痕与交互式 HTML 复盘报告落盘
+## 五、本地留痕与交互式 HTML 作战台落盘
 
 1. 将本轮薄弱项与逐字稿追加写入 `~/.project-grill/<项目名>/log.md`（不修改用户目标仓库）。
-2. 将结构化复盘 JSON 写入 `~/.project-grill/<项目名>/report_input.json`（含 `project_name`, `target_role`, `interview_mode`, `pass_rate`, `summary`, `scope`, `dimensions`, `lie_detector_logs`, `resume`, `pitch_3min`, `rescue_plan`, `references`，字段结构可运行 `python scripts/render_report.py --print-schema` 查看），随后执行：
-   `python scripts/render_report.py --input ~/.project-grill/<项目名>/report_input.json --open`
-   自动生成并在默认浏览器拉起单文件 `report.html`，同时在对话中附脚本返回的完整绝对路径 `report_path`（含 8 维 SVG 雷达图、红底源码测谎仪卡片、两栏一键复制简历与考前 3 天抢救清单）。
+2. 生成 JSON 前**必先运行 `python scripts/render_report.py --print-schema`** 核对完整字段（重点填齐：`lie_detector_logs` 中的 `severity`/`claim`/`bad_phrases`/`after`/`good_phrases`/`reality`/`code_file`/`follow_up`、`rescue_plan` 中的 `effort`/`interview_q`/`patch_hint`、`interview_qa` 中的 L1→L3 翻转卡、`pitch_3min`、`dual_lens` 与 `dimensions`），写入 `~/.project-grill/<项目名>/report_input.json`。
+3. 随后执行：
+   `python scripts/render_report.py --project <目标项目目录> --input ~/.project-grill/<项目名>/report_input.json --open`
+   脚本会自动只读按 `code_file` 截取真实脱敏源码片段（严禁读取 `.env` 等敏感文件），并在 stdout 返回 `warnings` 与 `completeness`；若 `warnings` 非空，须补齐缺失字段后重跑，最后在对话中附脚本返回的完整绝对路径 `report_path`。
