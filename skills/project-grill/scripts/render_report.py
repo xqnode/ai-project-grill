@@ -145,17 +145,24 @@ def _grade_summary(pass_rate: int | None, mode: str) -> str:
     if pass_rate >= 68:
         return f"B 级 · {prefix}可过一面，二面需补短板"
     if pass_rate >= 50:
-        return f"C 级 · 存在明显 Demo 化工程短板，建议抢救后投递"
-    return f"D 级 · 高危拦路项较多，急需按清单止血重构"
+        return "C 级 · 存在明显工程短板，建议补齐后再投递"
+    return "D 级 · 高危拦路项较多，急需按清单止血重构"
 
 
 def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
     data = scrub_data(raw)
     project_name = str(data.get("project_name") or "ai-project").strip()
     target_role = str(data.get("target_role") or data.get("role") or data.get("position") or "AI 应用开发岗位").strip()
-    mode_raw = str(data.get("interview_mode") or "standard").strip().lower()
-    mode = "hardcore" if mode_raw in {"hardcore", "pressure", "大厂二面压力面", "压力面"} else "standard"
-    mode_label = "大厂二面压力面（测谎仪零容忍）" if mode == "hardcore" else "校招 / 实习标准面"
+    mode_raw = str(data.get("interview_mode") or "").strip().lower()
+    if mode_raw in {"hardcore", "pressure", "大厂二面压力面", "架构压力面", "压力面"}:
+        mode = "hardcore"
+        mode_label = "架构压力面（测谎仪零容忍）"
+    elif mode_raw in {"standard", "标准面", "常规工程面", "校招 / 实习标准面"}:
+        mode = "standard"
+        mode_label = "常规工程面"
+    else:
+        mode = "audit"
+        mode_label = "工程体检模式"
     generated_at = str(data.get("generated_at") or _shanghai_now_str()).strip()
 
     raw_dims = data.get("dimensions") or []
@@ -1107,6 +1114,101 @@ def render_html(raw_data: dict[str, Any]) -> str:
             f'<div class="ref-list">{links}</div></section>'
         )
 
+    has_lie = bool(d["lie_detector_logs"])
+    has_resume = bool(ready_bullets or todo_bullets)
+    has_pitch = bool(pitch["segments"] or pitch["full_text"])
+
+    nav_items = ['<a href="#sec-dims">8 维体检</a>']
+    if has_lie:
+        nav_items.append('<a href="#sec-lie">测谎仪</a>')
+    if has_resume:
+        nav_items.append('<a href="#sec-resume">简历改写</a>')
+    if has_pitch:
+        nav_items.append('<a href="#sec-pitch">3 分钟口述</a>')
+    nav_items.append('<a href="#sec-rescue">3 天抢救</a>')
+    nav_html = "\n          ".join(nav_items)
+
+    lie_section_html = (
+        f"""    <section class="panel" id="sec-lie">
+      <div class="section-head">
+        <h2 class="section-title" style="color:var(--fail)">源码测谎仪翻车实录</h2>
+        <span class="section-sub">口述方案与本地源码不一致的穿帮高危点</span>
+      </div>
+      {lie_html}
+    </section>"""
+        if has_lie
+        else ""
+    )
+
+    bad_resume_html = (
+        f'<div class="bad-resume"><strong>常见功能罗列写法（易一问就穿）：</strong>{esc(d["resume"]["bad_example"])}</div>'
+        if d["resume"]["bad_example"]
+        else ""
+    )
+    metric_tip_html = (
+        f'<div class="metric-tip"><strong>补齐实测数据最小动作：</strong>{esc(d["resume"]["metric_tip"])}</div>'
+        if d["resume"]["metric_tip"]
+        else ""
+    )
+    resume_section_html = (
+        f"""    <section class="panel" id="sec-resume">
+      <div class="section-head">
+        <h2 class="section-title">基于代码事实的简历条目改写</h2>
+        <span class="section-sub">严格隔离「真实可写」与「待补代码」，严禁编造百分比</span>
+      </div>
+      {bad_resume_html}
+      <div class="resume-grid">
+        <div class="resume-col ready">
+          <div class="resume-col-head">
+            <span class="resume-col-title" style="color:var(--pass)">一、当前代码真实可写条目</span>
+            {"<button type='button' class='btn btn-sm btn-primary' data-copy-target='resume-ready-all'>一键复制全部可写</button>" if ready_bullets else ""}
+          </div>
+          <pre id="resume-ready-all" style="display:none">{esc(all_ready_text)}</pre>
+          {ready_cards}
+        </div>
+        <div class="resume-col todo">
+          <div class="resume-col-head">
+            <span class="resume-col-title" style="color:var(--warn)">二、补齐短板后才可写（禁直接照抄）</span>
+          </div>
+          {todo_cards}
+        </div>
+      </div>
+      {metric_tip_html}
+    </section>"""
+        if has_resume
+        else ""
+    )
+
+    pitch_section_html = (
+        f"""    <section class="panel" id="sec-pitch">
+      <div class="section-head">
+        <h2 class="section-title">3 分钟真实项目介绍口述逐字稿</h2>
+        <div class="pitch-actions">
+          <span class="section-sub">{esc(pitch["duration_label"])} · 约 {pitch["word_count"]} 字（仅含代码已实现与已答稳要点）</span>
+          {"<button type='button' class='btn btn-sm btn-primary' data-copy-target='pitch-full-text'>一键复制完整逐字稿</button>" if pitch["full_text"] else ""}
+        </div>
+      </div>
+      {pitch_html}
+    </section>"""
+        if has_pitch
+        else ""
+    )
+
+    pending_modules = []
+    if not has_resume:
+        pending_modules.append("基于代码事实的简历改写")
+    if not has_lie:
+        pending_modules.append("面试官 3 层拷打与源码测谎仪")
+    if not has_pitch:
+        pending_modules.append("3 分钟真实项目口述逐字稿")
+    pending_banner_html = (
+        '<div class="empty-hint" style="margin-bottom:20px">'
+        f'<strong>后续可解锁模块：</strong>{" · ".join(pending_modules)}。回到对话继续推进对应环节，本报告将自动增量补全。'
+        "</div>"
+        if pending_modules
+        else ""
+    )
+
     mode_cls = "hardcore" if d["interview_mode"] == "hardcore" else ""
     radar_svg = build_radar_svg(dims)
 
@@ -1140,11 +1242,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
       </div>
       <div class="actions-group">
         <nav class="nav-links" aria-label="快速导航">
-          <a href="#sec-dims">8 维体检</a>
-          <a href="#sec-lie">测谎仪</a>
-          <a href="#sec-resume">简历改写</a>
-          <a href="#sec-pitch">3 分钟口述</a>
-          <a href="#sec-rescue">3 天抢救</a>
+          {nav_html}
         </nav>
         <button type="button" class="btn" id="theme-toggle"><span id="theme-label">切换暗色</span></button>
         <button type="button" class="btn" onclick="window.print()">导出 PDF</button>
@@ -1190,50 +1288,10 @@ def render_html(raw_data: dict[str, Any]) -> str:
       </div>
     </section>
 
-    <section class="panel" id="sec-lie">
-      <div class="section-head">
-        <h2 class="section-title" style="color:var(--fail)">源码测谎仪翻车实录</h2>
-        <span class="section-sub">口述方案与本地源码不一致的穿帮高危点</span>
-      </div>
-      {lie_html}
-    </section>
-
-    <section class="panel" id="sec-resume">
-      <div class="section-head">
-        <h2 class="section-title">基于代码事实的简历条目改写</h2>
-        <span class="section-sub">严格隔离「真实可写」与「待补代码」，严禁编造百分比</span>
-      </div>
-      <div class="bad-resume"><strong>常见 Demo 写法（易一问就穿）：</strong>{esc(d["resume"]["bad_example"])}</div>
-      <div class="resume-grid">
-        <div class="resume-col ready">
-          <div class="resume-col-head">
-            <span class="resume-col-title" style="color:var(--pass)">一、当前代码真实可写条目</span>
-            {"<button type='button' class='btn btn-sm btn-primary' data-copy-target='resume-ready-all'>一键复制全部可写</button>" if ready_bullets else ""}
-          </div>
-          <pre id="resume-ready-all" style="display:none">{esc(all_ready_text)}</pre>
-          {ready_cards}
-        </div>
-        <div class="resume-col todo">
-          <div class="resume-col-head">
-            <span class="resume-col-title" style="color:var(--warn)">二、补齐短板后才可写（禁直接照抄）</span>
-          </div>
-          {todo_cards}
-        </div>
-      </div>
-      <div class="metric-tip"><strong>补齐实测数据最小动作：</strong>{esc(d["resume"]["metric_tip"])}</div>
-    </section>
-
-    <section class="panel" id="sec-pitch">
-      <div class="section-head">
-        <h2 class="section-title">3 分钟真实项目介绍口述逐字稿</h2>
-        <div class="pitch-actions">
-          <span class="section-sub">{esc(pitch["duration_label"])} · 约 {pitch["word_count"]} 字（仅含代码已实现与已答稳要点）</span>
-          {"<button type='button' class='btn btn-sm btn-primary' data-copy-target='pitch-full-text'>一键复制完整逐字稿</button>" if pitch["full_text"] else ""}
-        </div>
-      </div>
-      {pitch_html}
-    </section>
-
+{lie_section_html}
+{resume_section_html}
+{pitch_section_html}
+    {pending_banner_html}
     <section class="panel" id="sec-rescue">
       <div class="section-head">
         <h2 class="section-title">考前 3 天抢救清单</h2>
@@ -1261,7 +1319,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
 def build_demo_payload() -> dict[str, Any]:
     return {
         "project_name": "lab-agent",
-        "target_role": "AI 应用开发校招 / 实习",
+        "target_role": "AI 应用开发工程师",
         "interview_mode": "hardcore",
         "pass_rate": 68,
         "grade_label": "B 级 · 压力面可过一面，二面需补 RAG 与评测",
@@ -1348,7 +1406,7 @@ def build_demo_payload() -> dict[str, Any]:
         "references": [
             {"tag": "RAG 补救", "title": "RAG 专项题库", "url": "https://ai.codenice.cn/interview?module=rag&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill"},
             {"tag": "评测补救", "title": "AI 评估专项题", "url": "https://ai.codenice.cn/interview?module=evaluation&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill"},
-            {"tag": "满分对照", "title": "校园课程智能助手（完整实战对照）", "url": "https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill"},
+            {"tag": "工程对照", "title": "AI Agent 全栈工程实战对照", "url": "https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill"},
         ],
     }
 
@@ -1370,6 +1428,7 @@ def main() -> int:
     parser.add_argument("--input", "-i", help="Path to input JSON payload.")
     parser.add_argument("--stdin", action="store_true", help="Read JSON payload from stdin.")
     parser.add_argument("--out", "-o", help="Explicit output HTML path (must be outside target repo).")
+    parser.add_argument("--merge", action="store_true", help="Merge new payload fields into existing ~/.project-grill/<project>/report_input.json before rendering.")
     parser.add_argument("--open", dest="open_browser", action="store_true", help="Open report.html in default browser if desktop is available.")
     parser.add_argument("--demo", action="store_true", help="Render built-in demo payload.")
     parser.add_argument("--print-schema", action="store_true", help="Print sample JSON schema for callers.")
@@ -1389,9 +1448,25 @@ def main() -> int:
         parser.error("Provide --input <file>, --stdin, --demo, or --print-schema.")
         return 2
 
-    html_doc = render_html(payload)
     project_name = str(payload.get("project_name") or "ai-project")
     out_path = Path(args.out).expanduser().resolve() if args.out else _default_out_path(project_name)
+    if args.merge:
+        state_path = out_path.parent / "report_input.json"
+        if state_path.exists():
+            try:
+                existing = json.loads(state_path.read_text(encoding="utf-8"))
+                if isinstance(existing, dict):
+                    merged = dict(existing)
+                    for k, v in payload.items():
+                        if v is not None and v != "" and v != [] and v != {}:
+                            merged[k] = v
+                    payload = merged
+            except Exception:
+                pass
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    html_doc = render_html(payload)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_doc, encoding="utf-8")
     report_url = out_path.as_uri()

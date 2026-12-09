@@ -1,0 +1,39 @@
+# ai-project-grill
+
+> Open-source Agent Skill (`SKILL.md`) and zero-dependency Python 3.10+ toolkit (`prescan.py` + `render_report.py`) for auditing local AI application engineering repositories, writing evidence-grounded two-column resume bullets, running two-tier L1->L3 technical interview drills with a source-code lie detector, and generating single-file offline interactive HTML review reports.
+
+## Install
+
+- Agent Skills CLI: `npx skills add xqnode/ai-project-grill`
+- Global install: `npx skills add xqnode/ai-project-grill -g`
+- Manual clone: `git clone https://github.com/xqnode/ai-project-grill.git` and copy `skills/project-grill` to `~/.agents/skills/project-grill` or `~/.claude/skills/project-grill`
+- Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
+
+## Key Capabilities
+
+- Deterministic zero-dependency static prescanner (`skills/project-grill/scripts/prescan.py`): flags hardcoded secrets (redacted, never echoed), bare `json.loads`, unbounded `while True` loops, SQL string concatenation, missing LLM HTTP timeouts, module-level mutable state, missing `.env.example`, and test/eval coverage with exact `file:line` anchors.
+- 8-dimension AI engineering audit (`skills/project-grill/references/audit-rubric.md`): core AI orchestration depth, structured output & tool resilience, RAG retrieval & grounding, data & memory persistence, streaming & human-in-the-loop confirmation, evaluation & observability, security & engineering hygiene, and domain-grounded business constraints.
+- Evidence-grounded two-column resume rewrite (`skills/project-grill/references/resume-rules.md`): strictly isolates verified current-code bullets from `[not ready - fix code first]` targets and forbids fabricated metrics.
+- Two-tier L1->L3 technical interview grill (`skills/project-grill/references/grill-protocol.md`): Standard Engineering mode and Architecture Pressure mode; one question per turn without file/line spoilers, backed by a real-time source-code lie detector and a grounded 3-minute project pitch script.
+- Single-file offline HTML review report (`skills/project-grill/scripts/render_report.py`): writes `~/.project-grill/<project>/report.html` with light/dark theme toggle, pure SVG 8-dimension radar chart, lie-detector cards, one-click resume copy, and a 3-day rescue checklist.
+
+## Security & Read-Only Invariants
+
+- Never reads `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `*secret*`, or `*credential*`.
+- Never echoes suspected hardcoded secret literals in JSON, logs, chat replies, or HTML output.
+- Never modifies target repository files or `.gitignore`; all outputs go under `~/.project-grill/<project>/`.
+
+## Core Files
+
+- [skills/project-grill/SKILL.md](skills/project-grill/SKILL.md): Main Agent Skill entry point (`/project-grill`).
+- [skills/project-grill/scripts/prescan.py](skills/project-grill/scripts/prescan.py): Zero-dependency static prescanner CLI.
+- [skills/project-grill/scripts/render_report.py](skills/project-grill/scripts/render_report.py): Zero-dependency offline interactive HTML report renderer (`--input`, `--merge`, `--open`, `--demo`).
+- [skills/project-grill/references/audit-rubric.md](skills/project-grill/references/audit-rubric.md): 8-dimension AI engineering audit rubric.
+- [skills/project-grill/references/resume-rules.md](skills/project-grill/references/resume-rules.md): Evidence-grounded two-column resume rules.
+- [skills/project-grill/references/grill-protocol.md](skills/project-grill/references/grill-protocol.md): Two-tier L1->L3 interview drill & source-code lie detector protocol.
+- [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md): Single-file fallback rule for clients without `SKILL.md` support.
+- [scripts/check_repo.py](scripts/check_repo.py): Repository quality, redaction, and self-test gate.
+
+## Non-Goals
+
+Not intended for pure algorithm-practice repos, LLM pre-training/fine-tuning frameworks, static frontend sites without AI workflows, or automated source-code modification.

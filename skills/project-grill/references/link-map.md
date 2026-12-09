@@ -13,7 +13,7 @@
 | 5. 流式体验与人工确认（工程化） | [AI 工程化题库](https://ai.codenice.cn/interview?module=engineering&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) |
 | 6. 评测与可观测性（Evaluation） | [AI 评估专项题](https://ai.codenice.cn/interview?module=evaluation&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) |
 | 7. 工程规范与安全底线（Security / 鉴权） | [AI 安全题库](https://ai.codenice.cn/interview?module=security&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) · [接口与鉴权题库](https://ai.codenice.cn/interview?direction=backend&module=api_auth&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) |
-| 8. 业务真实感与完整工程对照 | [校园课程智能助手（完整实战对照）](https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) |
+| 8. 业务真实感与完整工程对照 | [AI Agent 全栈工程实战对照](https://ai.codenice.cn/free/campus-course-agent?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill) |
 
 ## 二、常用参考入口
 
