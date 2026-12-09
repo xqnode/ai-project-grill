@@ -1,12 +1,16 @@
-# ai-project-grill (`/project-grill`)
-
-简体中文 | [English](README.en.md)
-
-[![CI](https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg)](https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml)
-[![License: MIT / CC-BY-4.0](https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square)](LICENSE)
-[![Dependencies: 0 (stdlib)](https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square)](#方式-3独立-cli-静态预检与报告渲染)
-[![Mode: Read-Only](https://img.shields.io/badge/mode-read--only-64748B?style=flat-square)](#隐私与只读承诺)
-[![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)](#方式-3独立-cli-静态预检与报告渲染)
+<div align="center">
+  <img src="assets/logo.svg" alt="ai-project-grill logo" width="88" height="88" />
+  <h1>ai-project-grill</h1>
+  <p><strong>AI 应用工程化代码审计与模拟面试拷打 Skill</strong>（触发命令 <code>/project-grill</code>）</p>
+  <p>简体中文 | <a href="README.en.md">English</a></p>
+  <p>
+    <a href="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml"><img src="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square" alt="License" /></a>
+    <a href="#方式-3独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
+    <a href="#隐私与只读承诺"><img src="https://img.shields.io/badge/mode-read--only-64748B?style=flat-square" alt="Read-Only" /></a>
+    <a href="#方式-3独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
+  </p>
+</div>
 
 面向 AI 应用开发工程师的开源 **Agent Skill（`SKILL.md`）+ 0 依赖 Python 静态预检与报告渲染工具**，指向你的本地代码库，5 分钟输出：**8 维 AI 工程化审计 + 基于代码事实的两栏简历改写 + 双难度面试官 3 层连环拷打 + 单文件离线交互式 HTML 复盘报告**。
 

@@ -1,12 +1,16 @@
-# ai-project-grill (`/project-grill`)
-
-[简体中文](README.md) | English
-
-[![CI](https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg)](https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml)
-[![License: MIT / CC-BY-4.0](https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square)](LICENSE)
-[![Dependencies: 0 (stdlib)](https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square)](#option-3-standalone-cli-prescan--report-renderer)
-[![Mode: Read-Only](https://img.shields.io/badge/mode-read--only-64748B?style=flat-square)](#privacy--read-only-guarantees)
-[![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)](#option-3-standalone-cli-prescan--report-renderer)
+<div align="center">
+  <img src="assets/logo.svg" alt="ai-project-grill logo" width="88" height="88" />
+  <h1>ai-project-grill</h1>
+  <p><strong>AI Engineering Code Audit &amp; Technical Interview Grill Skill</strong> (command: <code>/project-grill</code>)</p>
+  <p><a href="README.md">简体中文</a> | English</p>
+  <p>
+    <a href="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml"><img src="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square" alt="License" /></a>
+    <a href="#option-3-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
+    <a href="#privacy--read-only-guarantees"><img src="https://img.shields.io/badge/mode-read--only-64748B?style=flat-square" alt="Read-Only" /></a>
+    <a href="#option-3-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
+  </p>
+</div>
 
 An open-source **Agent Skill (`SKILL.md`) + zero-dependency Python static prescanner & offline HTML report renderer** for AI application engineering projects. Point it at a local repository to get an **8-dimension engineering audit, evidence-grounded two-column resume rewrite, two-tier 3-level technical interview drill with a source-code lie detector, and a self-contained HTML review report**.
 
