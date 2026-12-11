@@ -172,10 +172,10 @@ def _grade_summary(pass_rate: int | None, mode: str) -> str:
     if pass_rate >= 82:
         return f"A 级 · {prefix}高通过率"
     if pass_rate >= 68:
-        return f"B 级 · 可过一面，二面需补短板"
+        return f"B 级 · 可过技术面，核心边界需补短板"
     if pass_rate >= 50:
-        return "C 级 · 一面简历能过，二面深挖极易挂"
-    return "D 级 · 一面必挂红灯过多，急需先删虚词"
+        return "C 级 · 简历初筛能过，技术面深挖极易挂"
+    return "D 级 · 面试必挂红灯过多，急需先删虚词"
 
 
 def _extract_short_ref(text: str) -> str:
@@ -297,7 +297,7 @@ def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
     for item in data.get("lie_detector_logs") or []:
         if not isinstance(item, dict):
             continue
-        severity = str(item.get("severity") or item.get("level") or "一面必挂红灯").strip()
+        severity = str(item.get("severity") or item.get("level") or "面试必挂红灯").strip()
         claim = str(item.get("claim") or "").strip()
         reality = str(item.get("reality") or "").strip()
         code_file = str(item.get("code_file") or _extract_short_ref(reality)).strip()
@@ -437,13 +437,13 @@ def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
     if dual_raw and isinstance(dual_raw.get("left"), dict) and isinstance(dual_raw.get("right"), dict):
         dual_lens = {
             "left": {
-                "title": str(dual_raw["left"].get("title") or "一面简历初筛").strip(),
+                "title": str(dual_raw["left"].get("title") or "简历初筛").strip(),
                 "score": int(dual_raw["left"].get("score") or 0),
                 "tone": str(dual_raw["left"].get("tone") or _score_tone(dual_raw["left"].get("score"))),
                 "points": _as_str_list(dual_raw["left"].get("points")),
             },
             "right": {
-                "title": str(dual_raw["right"].get("title") or "二面源码深挖").strip(),
+                "title": str(dual_raw["right"].get("title") or "源码深挖").strip(),
                 "score": int(dual_raw["right"].get("score") or 0),
                 "tone": str(dual_raw["right"].get("tone") or _score_tone(dual_raw["right"].get("score"))),
                 "points": _as_str_list(dual_raw["right"].get("points")),
@@ -453,8 +453,8 @@ def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
         left_score = min(92, max(pass_rate_int + 14, 70))
         right_score = max(18, pass_rate_int - min(16, len(lie_logs) * 5))
         dual_lens = {
-            "left": {"title": "一面简历初筛", "score": left_score, "tone": _score_tone(left_score), "points": []},
-            "right": {"title": "二面源码深挖", "score": right_score, "tone": _score_tone(right_score), "points": []},
+            "left": {"title": "简历初筛", "score": left_score, "tone": _score_tone(left_score), "points": []},
+            "right": {"title": "源码深挖", "score": right_score, "tone": _score_tone(right_score), "points": []},
         }
 
     refs = []
@@ -473,7 +473,7 @@ def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
         or data.get("verdict")
         or data.get("overall")
         or data.get("conclusion")
-        or "已完成本地只读源码核验与求职标尺评估，请优先处理一面必挂红灯与 3 项最小抢救补丁。"
+        or "已完成本地只读源码核验与求职标尺评估，请优先处理面试必挂红灯与 3 项最小抢救补丁。"
     ).strip()
 
     return {
@@ -1592,7 +1592,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
                 f'  </div>'
                 f'  <div class="qa-back">'
                 f'    <div class="qa-cols">'
-                f'      <div class="qa-box bad"><div class="qa-box-lbl">高危踩坑答法（一面易挂）</div><div>{esc(qa["bad_answer"])}</div></div>'
+                f'      <div class="qa-box bad"><div class="qa-box-lbl">高危踩坑答法（面试易挂）</div><div>{esc(qa["bad_answer"])}</div></div>'
                 f'      <div class="qa-box good"><div class="qa-box-lbl">稳妥高分答法（绑定代码事实）</div><div>{esc(qa["good_answer"])}</div></div>'
                 f'    </div>'
                 f'    {ref_html}'
@@ -1711,8 +1711,8 @@ def render_html(raw_data: dict[str, Any]) -> str:
         <p class="banner-verdict">{esc(d["summary"])}</p>
       </div>
       <div class="kpi-pills">
-        <div class="kpi-chip danger"><div class="kpi-val">{len(lie_logs)}</div><div class="kpi-lbl">一面必挂红灯</div></div>
-        <div class="kpi-chip"><div class="kpi-val">{esc(d["pass_rate_display"])}</div><div class="kpi-lbl">二面通过预测</div></div>
+        <div class="kpi-chip danger"><div class="kpi-val">{len(lie_logs)}</div><div class="kpi-lbl">面试必挂红灯</div></div>
+        <div class="kpi-chip"><div class="kpi-val">{esc(d["pass_rate_display"])}</div><div class="kpi-lbl">技术面通过预测</div></div>
         <div class="kpi-chip"><div class="kpi-val">{pass_cnt}/8</div><div class="kpi-lbl">工程底座达标</div></div>
       </div>
     </div>
@@ -1852,11 +1852,11 @@ def build_demo_payload() -> dict[str, Any]:
         "target_role": "AI 应用开发工程师（校招 / 实习）",
         "interview_mode": "hardcore",
         "pass_rate": 58,
-        "grade_label": "一面简历能过 · 二面深挖源码极易挂",
-        "summary": "LangGraph StateGraph 编排与 SSE 流式事件流已真实落地，但简历提前吹了「准确率提升 40%」「并发防冲突」和「超时控制」，源码对应处均为空白——二面顺着简历追问两句就会现场穿帮。",
+        "grade_label": "简历初筛能过 · 技术面深挖极易挂",
+        "summary": "LangGraph StateGraph 编排与 SSE 流式事件流已真实落地，但简历提前吹了「准确率提升 40%」「并发防冲突」和「超时控制」，源码对应处均为空白——技术面顺着简历追问两句就会现场穿帮。",
         "dual_lens": {
-            "left": {"title": "一面简历初筛", "score": 78, "tone": "ok", "points": []},
-            "right": {"title": "二面源码深挖", "score": 46, "tone": "crit", "points": []},
+            "left": {"title": "简历初筛", "score": 78, "tone": "ok", "points": []},
+            "right": {"title": "源码深挖", "score": 46, "tone": "crit", "points": []},
         },
         "scope": {
             "reviewed": [
@@ -1870,7 +1870,7 @@ def build_demo_payload() -> dict[str, Any]:
         },
         "lie_detector_logs": [
             {
-                "severity": "一面必挂红灯",
+                "severity": "面试必挂红灯",
                 "round": "简历第 2 条 · RAG 问答",
                 "topic": "「抑制幻觉、准确率提升 40%」无切分、无拒答、0 评测集",
                 "claim": "基于 Chroma 向量库搭建实验室规章制度问答系统，结合语义相似度阈值过滤与上下文注入机制，有效抑制大模型幻觉，问答准确率提升 40%。",
@@ -1883,7 +1883,7 @@ def build_demo_payload() -> dict[str, Any]:
                 "follow_up": "立刻删掉「准确率提升 40%」；花 2 小时把 kb_service.py 改为按二级标题切分 + 空命中返回 [NO_HIT] 显式拒答标记，并补 15 条离线测试集拿到真实命中率。",
             },
             {
-                "severity": "一面必挂红灯",
+                "severity": "面试必挂红灯",
                 "round": "简历第 3 条 · 并发容错",
                 "topic": "「超时控制与并发数据一致性」三处防线均未落地",
                 "claim": "针对工具调用与预约写库场景设计完善的异常兜底、超时控制与时间段冲突校验机制，保障多用户并发预约下的数据一致性，预约效率提升 50%。",
@@ -1996,12 +1996,12 @@ def build_demo_payload() -> dict[str, Any]:
         "dimensions": [
             {"name": "1. 核心 AI 链路深度", "status": "通过", "score": 86, "evidence": "agent_service.py:L152-L160 使用 StateGraph 搭建 agent→tools→agent 状态流并设 recursion_limit=10", "risk": "同时残留旧版 ai_service.py 死代码，需说清废弃边界", "action": "删除未调用的 ai_service.py，保持单入口"},
             {"name": "2. 输出解析与工具容错", "status": "薄弱", "score": 56, "evidence": "agent_tools.py 有工具级 try/except；agent_service.py:L139 ChatOpenAI 未设 timeout", "risk": "压力面必追问上游 LLM 超时卡死与前端 auth.js:L19 裸 JSON.parse", "action": "为 ChatOpenAI 增加 timeout=30 与 max_retries=2"},
-            {"name": "3. 检索与知识落地", "status": "薄弱", "score": 42, "evidence": "kb_service.py:L42-L50 整篇 Markdown 直入 Chroma；L88 过滤后空命中仅返空串", "risk": "二面深挖整篇 Embedding 稀释语义与无命中幻觉风险极易挂", "action": "改按二级标题切分，空命中返回 [NO_HIT] 显式拒答"},
+            {"name": "3. 检索与知识落地", "status": "薄弱", "score": 42, "evidence": "kb_service.py:L42-L50 整篇 Markdown 直入 Chroma；L88 过滤后空命中仅返空串", "risk": "技术面深挖整篇 Embedding 稀释语义与无命中幻觉风险极易挂", "action": "改按二级标题切分，空命中返回 [NO_HIT] 显式拒答"},
             {"name": "4. 数据与记忆持久化", "status": "通过", "score": 82, "evidence": "models/ 规范定义 User/Lab/Reservation MySQL 表与外键关联", "risk": "多轮会话仅前端透传，无服务端 checkpointer 持久化", "action": "口述定位为无状态短会话，演进方向说明 LangGraph checkpointer"},
             {"name": "5. 流式体验与人工确认", "status": "通过", "score": 80, "evidence": "api/ai.py:L25-L42 完整 SSE 流式；agent_service.py:L26-L27 复述参数等待确认", "risk": "人工确认靠 Prompt 软约束；同步 Session 跑在 async 生成器里", "action": "诚实定位为 Prompt 确认 + 后端待审核状态双重兜底"},
-            {"name": "6. 评测与可观测性", "status": "缺失", "score": 18, "evidence": "prescan.py 确认全仓 test_file_count=0、eval_file_count=0，12 处 print 调试", "risk": "三面必挂题：无法量化证明 RAG 与提示词修改效果", "action": "补 15 条离线评测脚本并将 print 替换为 logging"},
+            {"name": "6. 评测与可观测性", "status": "缺失", "score": 18, "evidence": "prescan.py 确认全仓 test_file_count=0、eval_file_count=0，12 处 print 调试", "risk": "深挖必挂题：无法量化证明 RAG 与提示词修改效果", "action": "补 15 条离线评测脚本并将 print 替换为 logging"},
             {"name": "7. 工程规范与安全底线", "status": "薄弱", "score": 48, "evidence": "缺 .env.example；docker-compose.yml:L7 存在硬编码数据库连接密码（已脱敏）", "risk": "代码评审直接暴露密钥管理与工程交接隐患", "action": "补 .env.example，compose 改为环境变量注入"},
-            {"name": "8. 业务真实感与约束", "status": "薄弱", "score": 60, "evidence": "agent_tools.py 绑定业务状态流；reservation_service.py:L79-L107 无行锁并发校验", "risk": "简历写了并发一致性但代码是 check-then-insert，二面一问就穿", "action": "补 with_for_update() 行锁 + 唯一约束"},
+            {"name": "8. 业务真实感与约束", "status": "薄弱", "score": 60, "evidence": "agent_tools.py 绑定业务状态流；reservation_service.py:L79-L107 无行锁并发校验", "risk": "简历写了并发一致性但代码是 check-then-insert，技术面一问就穿", "action": "补 with_for_update() 行锁 + 唯一约束"},
         ],
         "references": [
             {"tag": "RAG 补救", "title": "RAG 专项题库", "url": "https://ai.codenice.cn/interview?module=rag&utm_source=github&utm_medium=report&utm_campaign=ai_project_grill"},
