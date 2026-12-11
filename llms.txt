@@ -4,8 +4,8 @@
 
 ## Install
 
-- Agent Skills CLI: `npx skills add xqnode/ai-project-grill`
-- Global install: `npx skills add xqnode/ai-project-grill -g`
+- AI-assisted install (recommended): ask your coding agent to install `skills/project-grill` from `https://github.com/xqnode/ai-project-grill` into the current client's skills directory (via `npx skills add` or a temporary `git clone` + copy)
+- Agent Skills CLI: `npx skills add xqnode/ai-project-grill` (append `-g` for global install)
 - Manual clone: `git clone https://github.com/xqnode/ai-project-grill.git` and copy `skills/project-grill` to `~/.agents/skills/project-grill` or `~/.claude/skills/project-grill`
 - Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
 

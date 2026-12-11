@@ -6,9 +6,9 @@
   <p>
     <a href="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml"><img src="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square" alt="License" /></a>
-    <a href="#option-3-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
+    <a href="#option-4-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
     <a href="#privacy--read-only-guarantees"><img src="https://img.shields.io/badge/mode-read--only-64748B?style=flat-square" alt="Read-Only" /></a>
-    <a href="#option-3-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
+    <a href="#option-4-standalone-cli-prescan--report-renderer"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
   </p>
 </div>
 
@@ -91,7 +91,16 @@ Excerpt of actual output (hardcoded keys and DB URI passwords are automatically 
 
 ## Installation & Usage
 
-### Option 1: Install via Agent Skills CLI (Recommended)
+### Option 1: Let Your AI Coding Agent Install It (Recommended)
+
+Copy and send this prompt to Claude Code, Cursor, Codex CLI, Antigravity, Trae, or WorkBuddy to auto-detect your client's skills directory and install it:
+
+```text
+Install the Agent Skill from https://github.com/xqnode/ai-project-grill.
+Prefer `npx skills add xqnode/ai-project-grill -g`; if Node.js is unavailable or the command cannot run non-interactively, clone the repo into a temporary directory, copy the `skills/project-grill` folder (keeping `SKILL.md`, `references/`, and `scripts/`) into the skills directory for your current client, and remove the temporary clone so my workspace stays clean. Verify `SKILL.md` is in place and tell me how to trigger `/project-grill`.
+```
+
+### Option 2: Install via Agent Skills CLI
 
 ```bash
 npx skills add xqnode/ai-project-grill
@@ -99,7 +108,7 @@ npx skills add xqnode/ai-project-grill
 
 Add `-g` for global availability across projects, then invoke `/project-grill` inside any AI application repository.
 
-### Option 2: Manual Clone or Client Import
+### Option 3: Manual Clone or Client Import
 
 ```bash
 git clone https://github.com/xqnode/ai-project-grill.git
@@ -112,7 +121,7 @@ Copy `skills/project-grill` into your host's skills directory:
 
 For clients without `SKILL.md` support, paste [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) into project rules or the start of a chat.
 
-### Option 3: Standalone CLI Prescan & Report Renderer
+### Option 4: Standalone CLI Prescan & Report Renderer
 
 Requires Python 3.10+ with zero third-party packages:
 

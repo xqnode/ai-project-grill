@@ -6,9 +6,9 @@
   <p>
     <a href="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml"><img src="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square" alt="License" /></a>
-    <a href="#方式-3独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
+    <a href="#方式-4独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
     <a href="#隐私与只读承诺"><img src="https://img.shields.io/badge/mode-read--only-64748B?style=flat-square" alt="Read-Only" /></a>
-    <a href="#方式-3独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
+    <a href="#方式-4独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
   </p>
 </div>
 
@@ -101,7 +101,16 @@ python skills/project-grill/scripts/prescan.py fixtures/fake-secret-demo --prett
 
 ## 快速安装与使用
 
-### 方式 1：一行命令安装为 Agent Skill（推荐）
+### 方式 1：让 AI 助手自动安装（推荐）
+
+直接复制下面这段话发给 Claude Code、Cursor、Codex CLI、Antigravity、Trae 或 WorkBuddy，让 AI 自动匹配当前客户端目录并完成安装：
+
+```text
+请帮我安装 Agent Skill：https://github.com/xqnode/ai-project-grill
+优先使用 `npx skills add xqnode/ai-project-grill -g`；若无 Node.js 或执行受阻，请将仓库克隆到临时目录，把其中的 `skills/project-grill` 子目录完整复制到你当前客户端对应的 skills 目录（保留 `SKILL.md`、`references/` 和 `scripts/`）并清理临时目录，不要在当前项目内留下无关文件。安装完成后确认 `SKILL.md` 已就位，并告诉我当前工具的触发方式。
+```
+
+### 方式 2：一行命令安装为 Agent Skill
 
 通过 [Agent Skills CLI](https://skills.sh) 一键安装：
 
@@ -111,9 +120,9 @@ npx skills add xqnode/ai-project-grill
 
 需要跨所有项目全局生效可追加 `-g`（`npx skills add xqnode/ai-project-grill -g`）。安装后在你的项目目录对话窗口中输入 `/project-grill` 即可触发。
 
-### 方式 2：手动克隆或客户端界面导入
+### 方式 3：手动克隆或客户端界面导入
 
-如果没有 Node.js 环境，或偏好按客户端目录手动放置，先克隆仓库：
+如果偏好离线安装或手动管理目录，先克隆仓库：
 
 ```bash
 git clone https://github.com/xqnode/ai-project-grill.git
@@ -126,7 +135,7 @@ git clone https://github.com/xqnode/ai-project-grill.git
 | **Cursor / Trae** | 复制 `skills/project-grill` 到 `.cursor/skills/` 或 `.trae/skills/`；Trae 支持「设置 → 规则和技能 → 技能 → 导入」 | 在对话窗口发送「用 project-grill 审计并拷打当前项目」 |
 | **WorkBuddy** | 复制 `skills/project-grill` 到 `~/.workbuddy/skills/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`）；或在「技能管理 → 导入本地技能包」导入 | 刷新技能后直接对话触发 |
 
-### 方式 3：独立 CLI 静态预检与报告渲染
+### 方式 4：独立 CLI 静态预检与报告渲染
 
 仅需 Python 3.10+，零第三方依赖，可单独运行或接入本地自检流程：
 
