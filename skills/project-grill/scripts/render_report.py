@@ -172,7 +172,7 @@ def _grade_summary(pass_rate: int | None, mode: str) -> str:
     if pass_rate >= 82:
         return f"A 级 · {prefix}高通过率"
     if pass_rate >= 68:
-        return f"B 级 · 可过技术面，核心边界需补短板"
+        return "B 级 · 可过技术面，核心边界需补短板"
     if pass_rate >= 50:
         return "C 级 · 简历初筛能过，技术面深挖极易挂"
     return "D 级 · 面试必挂红灯过多，急需先删虚词"
