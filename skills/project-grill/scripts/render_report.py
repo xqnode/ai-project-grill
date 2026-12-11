@@ -409,7 +409,7 @@ def normalize_report_data(raw: dict[str, Any]) -> dict[str, Any]:
                             "ref": str(it.get("ref") or "").strip(),
                         }
                     )
-            title = str(day.get("title") or "考前重点补救").strip()
+            title = str(day.get("title") or "面试前重点补救").strip()
             patch_hint = str(day.get("patch_hint") or "").rstrip()
             interview_q = str(day.get("interview_q") or "").strip()
             effort = str(day.get("effort") or "").strip()
@@ -1491,7 +1491,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
             f'      <p>{esc(log["reality"])}</p>'
             f'    </div>'
             f'    {rewrite_block}'
-            f'    <div class="ide-fix"><strong>考场止损与补洞：</strong>{esc(log["follow_up"])}</div>'
+            f'    <div class="ide-fix"><strong>面试止损与补洞：</strong>{esc(log["follow_up"])}</div>'
             f'  </div>'
             f'</div>'
         )
@@ -1525,7 +1525,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
             f'      </div>'
             f'      <p>{esc(bullet)}</p>'
             f'    </div>'
-            f'    <div class="ide-fix"><strong>面试准备提示：</strong>这条描述与本地代码实现一致，建议考前重点回读 <code>{esc(ref_file)}</code> 并在 L1→L3 拷打舱演练边界追问。</div>'
+            f'    <div class="ide-fix"><strong>面试准备提示：</strong>这条描述与本地代码实现一致，建议面试前重点回读 <code>{esc(ref_file)}</code> 并在 L1→L3 拷打舱演练边界追问。</div>'
             f'  </div>'
             f'</div>'
         )
@@ -1754,7 +1754,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
         <div class="ide-inspector">
           {"".join(right_panels_html)}
           <div style="padding:10px 18px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface-2)">
-            <span style="font-size:12px;color:var(--ink-3)">不修 49 个杂项 Bug，考前只锁死 3 个必问硬伤</span>
+            <span style="font-size:12px;color:var(--ink-3)">不修 49 个杂项 Bug，面试前只锁死 3 个必问硬伤</span>
             <button type="button" class="btn btn-sm btn-primary" data-jump-tab="view-rescue">去 3 天止血板修硬伤 →</button>
           </div>
         </div>
@@ -1765,7 +1765,7 @@ def render_html(raw_data: dict[str, Any]) -> str:
     <section class="view-pane" id="view-rescue">
       <div class="pane-header">
         <div>
-          <h2 class="pane-title">考前 3 天抢救清单 · 只锁 3 个必问硬伤</h2>
+          <h2 class="pane-title">面试前 3 天抢救清单 · 只锁 3 个必问硬伤</h2>
           <span class="pane-sub" id="rescue-progress">已完成 0 项（自动保存在本地浏览器）</span>
         </div>
         <button type="button" class="btn btn-sm btn-primary" data-jump-tab="view-qa">下一步：进 L1→L3 拷打舱 →</button>
@@ -1893,7 +1893,7 @@ def build_demo_payload() -> dict[str, Any]:
                 "reality": "agent_service.py:L139-L145 初始化 ChatOpenAI 未配置 timeout / max_retries；reservation_service.py:L79-L107 是典型 check-then-insert（先 query.first() 再 db.add），既无 SELECT ... FOR UPDATE 行锁，表上也无唯一索引，并发下必双订。",
                 "code_file": "reservation_service.py:L79-L107 · agent_service.py:L139",
                 "code_snippet": "# agent_service.py:L139\n139 | llm = ChatOpenAI(api_key=..., model=..., streaming=True)  # ❌ 无 timeout\n\n# reservation_service.py:L92-L107\n 92 | res = query.first()\n 93 | if res:\n 94 |     raise BusinessException(message=\"该时段已预约\")\n106 | db.add(resvervation_model)\n107 | db.commit()  # ❌ 并发请求同时穿透校验，造成同时间段双订",
-                "follow_up": "删掉「并发一致性」与「效率提升 50%」；考前用 1.5 小时在 ChatOpenAI 加 timeout=30, max_retries=2，并在预约写库前对目标实验室行加 with_for_update() 行锁。",
+                "follow_up": "删掉「并发一致性」与「效率提升 50%」；面试前用 1.5 小时在 ChatOpenAI 加 timeout=30, max_retries=2，并在预约写库前对目标实验室行加 with_for_update() 行锁。",
             },
         ],
         "rescue_plan": [

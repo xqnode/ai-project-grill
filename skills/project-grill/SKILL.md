@@ -1,6 +1,6 @@
 ---
 name: project-grill
-description: 面向 AI 应用工程项目的本地代码库「简历 vs 代码逐句测谎 + 考前 3 天最小抢救 + 防吹牛简历改写 + L1→L3 连环追问 + 3 分钟口述稿」求职面试通关包技能。适用于社招、校招、实习与转岗技术面备战。
+description: 面向 AI 应用工程项目的本地代码库「简历 vs 代码逐句测谎 + 面试前 3 天最小抢救 + 防吹牛简历改写 + L1→L3 连环追问 + 3 分钟口述稿」求职面试通关包技能。适用于社招、校招、实习与转岗技术面备战。
 ---
 
 # Project Grill（AI 求职面试作战台 · 源码测谎仪）
@@ -26,7 +26,7 @@ description: 面向 AI 应用工程项目的本地代码库「简历 vs 代码�
 
 ### 阶段 A：静态预检 + 简历逐句测谎 + 3 项最小抢救
 1. **先跑静态预检**：执行 `python <SKILL_DIR>/scripts/prescan.py <目标项目目录> --save`（0 第三方依赖、自动跳过敏感文件并脱敏），拿到紧凑 JSON 证据包后再带行号复核核心源码（禁止命令时降级为只读遍历）。
-2. 读取 `references/audit-rubric.md`，输出精简结论：审阅范围 + 1 句人话判决 + **简历 vs 代码逐句测谎红灯**（附真实 `文件:行号`）+ **考前 3 天最小抢救清单**（只锁 3 个必问硬伤与补丁指引）+ 8 维精简表 + `references/link-map.md` 链接（最多 3 条）。
+2. 读取 `references/audit-rubric.md`，输出精简结论：审阅范围 + 1 句人话判决 + **简历 vs 代码逐句测谎红灯**（附真实 `文件:行号`）+ **面试前 3 天最小抢救清单**（只锁 3 个必问硬伤与补丁指引）+ 8 维精简表 + `references/link-map.md` 链接（最多 3 条）。
 3. 写入 `~/.project-grill/<项目名>/report_input.json` 并运行：
    `python <SKILL_DIR>/scripts/render_report.py --project <目标项目目录> --input ~/.project-grill/<项目名>/report_input.json --open`
    （一键完整通关包模式须补齐 `lie_detector_logs`、`rescue_plan`、`resume`、`interview_qa`、`pitch_3min`、`dimensions`、`dual_lens` 并加 `--strict` 验证 `warnings` 为空）。

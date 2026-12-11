@@ -274,7 +274,7 @@ def check_skill_scripts(errors: list[str]) -> None:
         ):
             if leaked in html_out:
                 errors.append(f"render_report.py failed scrubbing/escaping: {leaked}")
-        for marker in ("<svg", "data-theme", "源码测谎仪", "一键复制", "3 分钟真实项目介绍口述逐字稿", "考前 3 天抢救清单"):
+        for marker in ("<svg", "data-theme", "源码测谎仪", "一键复制", "3 分钟真实项目介绍口述逐字稿", "面试前 3 天抢救清单"):
             if marker not in html_out:
                 errors.append(f"render_report.py output missing expected section marker: {marker}")
         if re.search(
