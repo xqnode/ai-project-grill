@@ -12,11 +12,12 @@ description: 面向 AI 应用工程项目的本地代码库「简历 vs 代码�
 1. **绝不触碰密钥文件**：严禁读取 `.env`、`.env.*`（`.env.example` 除外）、`*.pem`、`*.key`、`*secret*`、`*credential*` 等敏感文件。
 2. **源码硬编码密钥严禁回显**：发现源码疑似硬编码 API Key（如 `sk-*`、AK/SK）、含密码连接串或明文令牌时，**严禁在任何输出或日志中复述原文**，一律写为 `<文件:行号> 疑似硬编码密钥（已脱敏）`。
 3. **只读扫描、零污染目标仓库**：严禁修改用户代码、`.gitignore` 或 `.git/info/exclude`。所有中间 JSON、复盘日志 `log.md` 与 `report.html` 仅写入 `~/.project-grill/<项目名>/`。
-4. **双模式节奏**：
-   - **默认分步模式**：绝不在同一轮回复把「体检 + 简历 + 面试提问」一起倒出，每次只做当前阶段并等确认；
-   - **一键完整通关包模式**：当用户**同时给出项目目录 + 简历**，或明确要求“直接生成完整求职通关包 / HTML 报告”时，允许一轮跑完预检、源码核验并生成全量 4 工作区作战台 HTML（带 `--strict` 自检），正文仅输出精简结论 + `report_path`。
-5. **锚定实据与确定性渲染闭环**：每条结论锚定真实 `文件:行号`，未读目录标「未覆盖」；写 `report_input.json` 前**必先运行 `python scripts/render_report.py --print-schema`** 核对完整字段，渲染时**必带 `--project <目标项目目录>`** 让脚本自动只读抽取真实脱敏源码片段；若脚本 stdout 返回非空 `warnings`，必须补齐缺失字段后重跑直到 `warnings` 为空。延伸链接必须从 `references/link-map.md` 原样摘取（不套反引号）。
-6. **优先一键点选与自动弹窗报告**：分步模式下优先调用宿主点选工具（如 `ask_question` / `AskUserQuestion`），无则用 1 句纯文本提示“直接回复 `1` 或 `2`”。生成报告加 `--open` 自动打开，正文附完整本机绝对路径 `report_path`（勿输出 `file:///` 链接）。
+4. **脚本路径与跨平台命令**：`scripts/prescan.py` 与 `scripts/render_report.py` 位于**本 `SKILL.md` 同级安装目录的 `scripts/` 下**（非目标项目目录）；调用时必须拼接本 Skill 目录绝对路径（记为 `<SKILL_DIR>/scripts/...`），macOS/Linux 如无 `python` 命令改用 `python3`。
+5. **双模式节奏**：
+   - **默认分步模式**：绝不在同一轮回复把「体检 + 简历 + 面试提问」一起倒出，每次只做当前阶段并等确认；**即使用户首轮同时附带了简历，只要未明确要求“一键生成完整通关包/全量 HTML”，仍默认走分步模式**；
+   - **一键完整通关包模式**：仅当用户明确要求“直接生成完整求职通关包 / 一键生成全量 HTML 报告”时，允许一轮跑完预检、源码核验并生成全量 4 工作区作战台 HTML（带 `--strict` 自检），正文仅输出精简结论 + `report_path`。
+6. **锚定实据与确定性渲染闭环**：每条结论锚定真实 `文件:行号`，未读目录标「未覆盖」；写 `report_input.json` 前**必先运行 `python <SKILL_DIR>/scripts/render_report.py --print-schema`** 核对字段，渲染时**必带 `--project <目标项目目录>`** 自动只读抽取真实脱敏源码片段。**一键完整通关包模式及阶段 C 终版**必须补齐字段重跑直到 stdout `warnings` 为空；分步阶段 A/B 允许尚未进入的后续模块告警，仅须确保当前阶段字段完整。延伸链接必须从 `references/link-map.md` 原样摘取（不套反引号）。
+7. **优先一键点选与自动弹窗报告**：分步模式下优先调用宿主点选工具（如 `ask_question` / `AskUserQuestion`），无则用 1 句纯文本提示“直接回复 `1` 或 `2`”。生成报告加 `--open` 自动打开，正文附完整本机绝对路径 `report_path`（勿输出 `file:///` 链接）。
 
 ## 一、执行流程
 
@@ -24,10 +25,10 @@ description: 面向 AI 应用工程项目的本地代码库「简历 vs 代码�
 > 岗位（社招 / 校招 / 实习 / 转岗）+ 可选简历 + 起点（① 源码测谎与 8 维体检（推荐） / ② 一键生成完整通关包 HTML / ③ 直接开面试官 3 层拷打）
 
 ### 阶段 A：静态预检 + 简历逐句测谎 + 3 项最小抢救
-1. **先跑静态预检**：执行 `python scripts/prescan.py <目标项目目录> --save`（0 第三方依赖、自动跳过敏感文件并脱敏），拿到紧凑 JSON 证据包后再带行号复核核心源码（禁止命令时降级为只读遍历）。
+1. **先跑静态预检**：执行 `python <SKILL_DIR>/scripts/prescan.py <目标项目目录> --save`（0 第三方依赖、自动跳过敏感文件并脱敏），拿到紧凑 JSON 证据包后再带行号复核核心源码（禁止命令时降级为只读遍历）。
 2. 读取 `references/audit-rubric.md`，输出精简结论：审阅范围 + 1 句人话判决 + **简历 vs 代码逐句测谎红灯**（附真实 `文件:行号`）+ **考前 3 天最小抢救清单**（只锁 3 个必问硬伤与补丁指引）+ 8 维精简表 + `references/link-map.md` 链接（最多 3 条）。
 3. 写入 `~/.project-grill/<项目名>/report_input.json` 并运行：
-   `python scripts/render_report.py --project <目标项目目录> --input ~/.project-grill/<项目名>/report_input.json --open`
+   `python <SKILL_DIR>/scripts/render_report.py --project <目标项目目录> --input ~/.project-grill/<项目名>/report_input.json --open`
    （一键完整通关包模式须补齐 `lie_detector_logs`、`rescue_plan`、`resume`、`interview_qa`、`pitch_3min`、`dimensions`、`dual_lens` 并加 `--strict` 验证 `warnings` 为空）。
 4. 分步模式下本轮在此结束，附 `report_path` 并用点选工具询问下一步（无则问：“回复 **1** 开始真实面试 3 层拷打（推荐），或回复 **2** 先做防吹牛简历改写？”）。
 

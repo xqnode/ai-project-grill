@@ -1,37 +1,49 @@
 # ai-project-grill
 
-> Open-source Agent Skill (`SKILL.md`) and zero-dependency Python 3.10+ toolkit (`prescan.py` + `render_report.py`) for auditing local AI application engineering repositories, writing evidence-grounded two-column resume bullets, running two-tier L1->L3 technical interview drills with a source-code lie detector, and generating single-file offline interactive HTML review reports.
+> Open-source Agent Skill (`SKILL.md`) and zero-dependency Python 3.10+ toolkit (`prescan.py` + `render_report.py`) for AI application engineering repositories. Supports resume-vs-code claim verification, an 8-dimension engineering audit, a 3-day pre-interview rescue checklist, evidence-grounded two-column resume rewrites, a two-tier L1->L3 mock interview with a source-code lie detector, and a single-file offline interactive HTML workbench report.
 
 ## Install
 
-- AI-assisted install (recommended): ask your coding agent to install `skills/project-grill` from `https://github.com/xqnode/ai-project-grill` into the current client's skills directory (via `npx skills add` or a temporary `git clone` + copy)
-- Agent Skills CLI: `npx skills add xqnode/ai-project-grill` (append `-g` for global install)
-- Manual clone: `git clone https://github.com/xqnode/ai-project-grill.git` and copy `skills/project-grill` to `~/.agents/skills/project-grill` or `~/.claude/skills/project-grill`
+- AI-assisted install (recommended): send `Please install the Agent Skill: https://github.com/xqnode/ai-project-grill` and `Then tell me how to use it.` to your AI coding agent.
+- Agent Skills CLI: `npx skills add xqnode/ai-project-grill -g` (requires Node.js; drop `-g` for project-only install).
+- Fallback rule (clients without `SKILL.md` support): paste `prompts/standalone-ide-rule.md` into project rules or the start of a chat (plain-text mode without static prescan or HTML report; web chats require uploading/pasting core source files manually).
+- Prerequisites: Python 3.10+ (stdlib only; use `python3` on macOS/Linux if `python` is unavailable) enables deterministic static prescanning and auto-opened HTML reports; without Python, the skill falls back to read-only code review.
 - Compatible hosts: Claude Code, Codex CLI, Cursor, Google Antigravity, DeepSeek Harness, Trae, WorkBuddy.
+
+## Usage & Workflows
+
+- Trigger inside a local AI project repository via `/project-grill` (or plain language such as "Use project-grill to audit and grill this repo"), optionally pasting resume bullets or passing an explicit local project path.
+- Default step-by-step mode (used unless the user explicitly asks for the one-shot package, even when resume bullets are provided):
+  - Stage A: static prescan + resume-vs-code claim verification + 3-day rescue checklist + 8-dimension audit + initial HTML report.
+  - Stage B: two-column resume rewrite separating verified code facts from `[not ready - fix code first]` targets.
+  - Stage C: Standard Engineering or Architecture Pressure L1->L3 mock interview (one question per turn, no file/line spoilers when asking, instant `file:line` lie detection when claims exceed code), ending with review feedback and a grounded 3-minute project pitch script.
+- One-shot workbench mode: triggered when the user explicitly requests the full interview prep HTML package in one pass; runs prescan, code verification, and `--strict` completeness validation to open the full 4-workspace HTML workbench.
+- Outputs are written outside the target repo under `~/.project-grill/<project>/` (Windows: `%USERPROFILE%\.project-grill\<project>\`): `report.html`, `log.md`, `prescan.json`, and `report_input.json`.
 
 ## Key Capabilities
 
-- Deterministic zero-dependency static prescanner (`skills/project-grill/scripts/prescan.py`): flags hardcoded secrets (redacted, never echoed), bare `json.loads`, unbounded `while True` loops, SQL string concatenation, missing LLM HTTP timeouts, module-level mutable state, missing `.env.example`, and test/eval coverage with exact `file:line` anchors.
+- Deterministic zero-dependency static prescanner (`<SKILL_DIR>/scripts/prescan.py`): flags hardcoded secrets (redacted, never echoed), bare `json.loads`, unbounded `while True` loops, SQL string concatenation, missing LLM HTTP timeouts, module-level mutable state, missing `.env.example`, and test/eval coverage with exact `file:line` anchors.
 - 8-dimension AI engineering audit (`skills/project-grill/references/audit-rubric.md`): core AI orchestration depth, structured output & tool resilience, RAG retrieval & grounding, data & memory persistence, streaming & human-in-the-loop confirmation, evaluation & observability, security & engineering hygiene, and domain-grounded business constraints.
 - Evidence-grounded two-column resume rewrite (`skills/project-grill/references/resume-rules.md`): strictly isolates verified current-code bullets from `[not ready - fix code first]` targets and forbids fabricated metrics.
 - Two-tier L1->L3 technical interview grill (`skills/project-grill/references/grill-protocol.md`): Standard Engineering mode and Architecture Pressure mode; one question per turn without file/line spoilers, backed by a real-time source-code lie detector and a grounded 3-minute project pitch script.
-- Single-file offline HTML review report (`skills/project-grill/scripts/render_report.py`): writes `~/.project-grill/<project>/report.html` with light/dark theme toggle, pure SVG 8-dimension radar chart, lie-detector cards, one-click resume copy, and a 3-day rescue checklist.
+- Single-file offline HTML workbench (`<SKILL_DIR>/scripts/render_report.py`): auto-extracts redacted real source snippets via `--project`, validates payload completeness (`--strict`), merges staged updates (`--merge`), and writes `~/.project-grill/<project>/report.html` with light/dark theme toggle, pure SVG 8-dimension radar chart, lie-detector cards, one-click resume copy, L1->L3 flashcards, 3-minute pitch script, and 3-day rescue checklist.
 
 ## Security & Read-Only Invariants
 
 - Never reads `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `*secret*`, or `*credential*`.
 - Never echoes suspected hardcoded secret literals in JSON, logs, chat replies, or HTML output.
-- Never modifies target repository files or `.gitignore`; all outputs go under `~/.project-grill/<project>/`.
+- Never modifies target repository files, `.gitignore`, or `.git/info/exclude`; all outputs go under `~/.project-grill/<project>/`.
 
 ## Core Files
 
 - [skills/project-grill/SKILL.md](skills/project-grill/SKILL.md): Main Agent Skill entry point (`/project-grill`).
 - [skills/project-grill/scripts/prescan.py](skills/project-grill/scripts/prescan.py): Zero-dependency static prescanner CLI.
-- [skills/project-grill/scripts/render_report.py](skills/project-grill/scripts/render_report.py): Zero-dependency offline interactive HTML report renderer (`--input`, `--merge`, `--open`, `--demo`).
+- [skills/project-grill/scripts/render_report.py](skills/project-grill/scripts/render_report.py): Zero-dependency offline interactive HTML workbench renderer (`--project`, `--input`, `--merge`, `--strict`, `--open`, `--demo`, `--print-schema`).
 - [skills/project-grill/references/audit-rubric.md](skills/project-grill/references/audit-rubric.md): 8-dimension AI engineering audit rubric.
 - [skills/project-grill/references/resume-rules.md](skills/project-grill/references/resume-rules.md): Evidence-grounded two-column resume rules.
 - [skills/project-grill/references/grill-protocol.md](skills/project-grill/references/grill-protocol.md): Two-tier L1->L3 interview drill & source-code lie detector protocol.
-- [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md): Single-file fallback rule for clients without `SKILL.md` support.
+- [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md): Single-file plain-text fallback rule for clients without `SKILL.md` support.
+- [fixtures/fake-secret-demo/](fixtures/fake-secret-demo/): Synthetic redaction & prescan regression fixture (also usable for dry-run testing).
 - [scripts/check_repo.py](scripts/check_repo.py): Repository quality, redaction, and self-test gate.
 
 ## Non-Goals

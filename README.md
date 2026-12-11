@@ -6,13 +6,13 @@
   <p>
     <a href="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml"><img src="https://github.com/xqnode/ai-project-grill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20%2F%20CC--BY--4.0-22C55E?style=flat-square" alt="License" /></a>
-    <a href="#方式-4独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
+    <a href="#独立-cli-用法"><img src="https://img.shields.io/badge/dependencies-0%20%28stdlib%29-38BDF8?style=flat-square" alt="Dependencies" /></a>
     <a href="#隐私与只读承诺"><img src="https://img.shields.io/badge/mode-read--only-64748B?style=flat-square" alt="Read-Only" /></a>
-    <a href="#方式-4独立-cli-静态预检与报告渲染"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
+    <a href="#快速安装"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square" alt="Python 3.10+" /></a>
   </p>
 </div>
 
-面向 AI 应用开发工程师的开源 **Agent Skill（`SKILL.md`）+ 0 依赖 Python 静态预检与报告渲染工具**，指向你的本地代码库，5 分钟输出：**8 维 AI 工程化审计 + 基于代码事实的两栏简历改写 + 双难度面试官 3 层连环拷打 + 单文件离线交互式 HTML 复盘报告**。
+面向 AI 应用开发工程师的开源 **Agent Skill（`SKILL.md`）+ 0 依赖 Python 静态预检与报告渲染工具**。指向本地项目代码（可选附带简历），完成**简历逐句测谎、8 维工程审计、考前 3 天抢救清单、防吹牛简历改写、双难度 3 层模拟拷打**，并输出单文件离线 HTML 作战台报告。
 
 一句话定位：**提问时像真实技术面试官（不念文件名、不报行号），纠偏时亮出本地源码当「测谎仪」**，适用于社招、校招、实习、技术转岗面试备战，以及 AI 项目上线前的工程短板自检。
 
@@ -23,46 +23,168 @@
   </picture>
 </p>
 
+## 快速安装
+
+> 前置环境：安装到支持 Agent Skills 的 AI 编程工具即可使用；本机安装 **Python 3.10+**（零第三方依赖）后可自动启用确定性静态预检（`prescan.py`）与弹窗 HTML 作战台报告（`render_report.py`），无 Python 时会自动降级为只读代码审阅。
+
+### 方式 1：让 AI 助手自动安装（推荐）
+
+直接复制下面这段话发给 Claude Code、Cursor、Codex CLI、Antigravity、Trae 或 WorkBuddy：
+
+```text
+请帮我安装 Agent Skill：https://github.com/xqnode/ai-project-grill
+然后告诉我怎么使用。
+```
+
+### 方式 2：一行命令安装
+
+通过 [Agent Skills CLI](https://skills.sh) 全局安装（需本机已装 Node.js；去掉 `-g` 则仅对当前项目生效）：
+
+```bash
+npx skills add xqnode/ai-project-grill -g
+```
+
+> 若当前工具暂不支持 `SKILL.md`（如网页端 AI 或旧版插件），可复制 [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) 粘贴到项目规则或对话开头使用。该降级版为纯文本对话模式（不含静态预检与 HTML 报告）；网页端使用需手动上传或粘贴核心源码文件。
+
+## 装完之后怎么用
+
+### 1. 打开待审项目并触发
+
+1. 用你的 AI 编程工具打开**准备用来面试的本地 AI 项目目录**（全程只读，不会改动你的任何代码）。
+2. 在对话窗口输入 `/project-grill` 即可触发；如果你的客户端不支持 `/` 补全，直接发自然语言（例如「用 `project-grill` 审计并拷打当前项目」）同样生效。**只要 AI 回复询问你的目标岗位和起点，就说明已经安装生效。**
+3. 如果当前窗口不在目标项目根目录里，在消息中写明本地路径即可（例如 `帮我用 project-grill 审一下 D:\projects\my-rag-app`）；手头暂未准备项目时，也可克隆本仓后指向自带靶场 `fixtures/fake-secret-demo` 先跑一遍体验。
+
+### 2. 直接复制一条开场指令（按场景选）
+
+你只需要发 **1 条消息**，可以把简历里的项目描述直接贴进去，也可以只审代码不贴简历。
+
+**场景 A：带简历做逐句测谎 + 分步体检（推荐，最贴近真实面试）**
+
+```text
+/project-grill
+目标岗位：AI 应用开发（校招 / 社招 / 转岗）
+这是我简历上对当前项目的描述，先对照本地代码逐句测谎并做 8 维体检：
+- 基于 LangGraph 搭建多 Agent 编排链路，支持工具调用异常兜底与超时控制
+- 构建企业知识库 RAG 检索，无命中时自动拒答，回答准确率显著提升
+```
+
+> 简历文字直接粘贴进对话框，或写明本地简历路径（如 `简历在 D:\docs\resume.md`）都可以。
+
+**场景 B：一键生成完整求职通关包 HTML（考前突击 / 赶时间）**
+
+```text
+/project-grill 请基于当前项目和下面这段简历，一键生成完整求职通关包 HTML 报告（目标岗位：AI 应用开发社招）：
+<粘贴你的项目简历条目>
+```
+
+> 明确要求「一键生成完整通关包 HTML」时，会一轮跑完静态预检、源码核验和完整性自检，直接生成包含 4 个工作区的离线 HTML 作战台并在浏览器弹出。
+
+**场景 C：还没写简历，先给项目做工程体检**
+
+```text
+/project-grill 我准备投 AI 应用开发实习，还没写简历，先帮我做 8 维工程体检和考前 3 天最小抢救清单。
+```
+
+**场景 D：跳过体检，直接开模拟面试 3 层拷打**
+
+```text
+/project-grill 跳过体检，直接进入模拟面试 3 层拷打，选架构压力面（或常规工程面），盯着这个项目的真实代码问我。
+```
+
+### 3. 触发后的真实交互节奏
+
+如果你直接只输入了 `/project-grill`，AI 会先问你 1 轮极简确认（目标岗位、是否附带简历、选哪个起点），随后按以下两种模式之一推进：
+
+| 使用模式 | 什么时候走它 | 你会经历什么 |
+| :--- | :--- | :--- |
+| **默认分步模式**（边看边改边练） | 未要求一键出全量，或想逐阶段深挖（哪怕首条贴了简历，只要没喊一键全量，仍默认走分步） | **① 阶段 A 体检**：先跑静态预检再回读核心源码，只输出「简历红灯 + 考前 3 天最小抢救清单 + 8 维简表」并打开初始 HTML，**本轮停住**等你确认下一步。<br>**② 阶段 B 简历改写**：按「当前代码真实可写」与「`[暂不可写·需先改代码]`」两栏对照改写，同步更新 HTML。<br>**③ 阶段 C 模拟拷打**：先选「常规工程面」或「架构压力面」，之后**每次只抛 1 个问题且不念文件名/行号**；一旦你口述超出代码实现，立刻触发源码测谎仪亮出 `文件:行号` 戳破。结束 1 个模块后输出评分复盘 + 3 分钟口述逐字稿并更新报告。 |
+| **一键完整通关包模式**（考前速出材料） | 首条消息明确要求「一键生成完整通关包 HTML」 | 一轮完成静态预检、源码核验与完整性自检，不拉锯对话，直接输出精简结论并弹出完整 4 工作区 HTML 作战台（源码测谎仪、3 天抢救清单、防吹牛简历改写、L1→L3 追问翻转卡与 3 分钟口述稿）。 |
+
+> 模拟面试中如果你想随时喊停、换题或看复盘，直接回复「结束本轮并给复盘」即可。
+
+### 4. 生成的报告与记录在哪里
+
+整个过程**绝不修改你的项目目录**（不碰源码，也不改 `.gitignore`）。所有产物统一落在用户主目录：
+
+```text
+~/.project-grill/<你的项目名>/
+├── report.html          # 单文件离线交互式作战台报告（生成后自动调用默认浏览器打开）
+├── log.md               # 模拟面试复盘与 3 分钟真实口述逐字稿累积记录
+├── prescan.json         # 确定性静态预检结果（已脱敏）
+└── report_input.json    # 报告结构化数据（后续分步追加时自动合并历史记录）
+```
+
+> Windows 下 `~` 等价于 `%USERPROFILE%`（即 `C:\Users\<用户名>\.project-grill\<你的项目名>\`）。改完代码短板后，在项目里重新运行一次 `/project-grill`，报告会按最新源码重新生成，方便核对抢救前后差异。
+
+## 实测效果预览
+
+以下为用低成本小模型 `qwen3.7-flash` 对真实全栈 AI 项目（FastAPI + Vue 3 + MySQL + Chroma + LangGraph）在**无简历纯体检 + 模拟拷打**场景下的完整实测记录：
+
+- [真实 8 维工程审计报告 + 两栏防吹牛简历改写样例](examples/sample-audit-report.md)
+- [完整 L1 → L2 → L3 面试官连环拷打与源码测谎对话实录](examples/sample-grill-transcript.md)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/report-dark.png" />
+    <img src="assets/report-light.png" alt="ai-project-grill 交互式 HTML 求职作战台预览：含 4 工作区导航（简历测谎台、3 天止血板、L1→L3 拷打舱、口述稿与底座）、简历初筛 vs 源码深挖评分、左栏简历红波浪虚词标红与右栏 IDE 真实源码取证窗" width="100%" />
+  </picture>
+</p>
+
 ## 为什么不用普通代码审查或面试 Prompt？
 
 | 维度 | 普通代码审查 Prompt | 纯人工手写简历与背八股 | `ai-project-grill` (`/project-grill`) |
 | :--- | :--- | :--- | :--- |
 | **工程隐患检出精度** | 大模型容易漏扫文件或编造行号，小模型幻觉明显 | 容易忽略超时、循环上限、SQL 拼接与密钥泄露 | **确定性静态预检 + 8 维标尺**：0 依赖 `prescan.py` 毫秒级扫出精确 `文件:行号`（硬编码密钥自动脱敏），再按需回读核心源码复核 |
-| **简历防吹牛边界** | 常把「建议优化方案」直接写进简历，技术面一问就穿 | 容易堆砌功能罗列或凭感觉编造百分比 | **强隔离两栏输出**：严格区分「当前代码真实可写」与「`[暂不可写·需先改代码]`」，严禁编造指标并给出最小补测方法 |
+| **简历防吹牛边界** | 常把「建议优化方案」直接写进简历，技术面一问就穿 | 容易堆砌功能罗列或凭感觉编造百分比 | **简历逐句测谎 + 两栏隔离**：先逐句核对简历和源码差距，再严格区分「当前代码真实可写」与「`[暂不可写·需先改代码]`」，严禁编造指标 |
 | **模拟面试真实度** | 一轮吐出 10 个问题清单，还带着文件名做代码评审 | 缺少贴合自己真实代码的 L1 → L2 → L3 连续深挖 | **双难度纯净追问 + 源码测谎仪**：一次只抛 1 个问题（不念行号），一旦口述超出源码实现立刻亮出 `文件:行号` 戳破 |
-| **复盘与沉淀体验** | 终端翻几屏就找不到重点，考前不知先改哪块 | 零散笔记难以对比整改前后进度 | **单文件离线 HTML 报告**：自动落盘 `~/.project-grill/<项目名>/report.html`（含纯 SVG 8 维雷达图、测谎仪翻车卡、一键复制简历、3 分钟口述稿与 3 天抢救清单） |
+| **复盘与沉淀体验** | 终端翻几屏就找不到重点，考前不知先改哪块 | 零散笔记难以对比整改前后进度 | **单文件离线 HTML 作战台**：落盘 `~/.project-grill/<项目名>/report.html`（含纯 SVG 8 维雷达图、测谎仪翻车卡、一键复制简历、3 分钟口述稿与 3 天抢救清单） |
 | **隐私与仓库安全** | 容易误读 `.env` 并将密钥原文回显在对话里 | 无自动化辅助 | **强制只读与脱敏红线**：绝不读取 `.env*`/私钥，源码硬编码密钥严禁回显原文，绝不污染目标仓库 |
 
 ## 工作原理
 
 ```mermaid
 flowchart TD
-    U["用户触发 /project-grill"] --> P["阶段 A: prescan.py 确定性静态预检 (0 依赖 / 自动脱敏)"]
-    P --> A["8 维 AI 工程化审计 (附精确 文件:行号 与未覆盖声明)"]
-    A --> B["阶段 B: 两栏简历改写 (真实可写 vs 暂不可写)"]
+    U["用户触发 /project-grill（项目目录 + 可选简历）"] --> P["静态预检: prescan.py（0 依赖 / 精确行号 / 自动脱敏）"]
+    P --> M{"选择运行节奏"}
+    M -- "一键完整通关包" --> F["源码核验 + 组装全量 4 工作区 JSON（--strict 自检）"]
+    M -- "默认分步模式" --> A["阶段 A: 简历逐句测谎 + 8 维审计 + 考前 3 天最小抢救"]
+    A --> B["阶段 B: 两栏防吹牛简历改写（真实可写 vs 暂不可写）"]
     A --> C["阶段 C: 双难度面试官 L1 → L2 → L3 连环拷打"]
     B --> C
     C --> L{"口述是否超出本地源码?"}
     L -- "是" --> D["触发源码测谎仪: 亮出 文件:行号 现场纠偏"]
-    L -- "否" --> E["收口: 评分复盘 + 3 分钟真实口述逐字稿"]
+    L -- "否" --> E["收口: 评分复盘 + 3 分钟真实口述逐字稿 + 写入 log.md"]
     D --> E
-    A --> R["render_report.py (--merge --open)"]
+    F --> R["render_report.py（--project 自动抽脱敏代码片段 --open）"]
+    A --> R
     B --> R
     E --> R
-    R --> O["~/.project-grill/<项目名>/report.html (单文件离线交互报告)"]
+    R --> O["~/.project-grill/<项目名>/report.html（单文件离线交互作战台）"]
 ```
 
-## 10 秒看真实输出
+## 独立 CLI 用法
 
-### 1. 静态预检 CLI 实跑（`fixtures/fake-secret-demo`）
+如果你希望不经过 AI 对话、单独体验或接入仓内的零依赖 Python 脚本（仅需 Python 3.10+；**macOS / Linux 如无 `python` 命令请改用 `python3`**），请先克隆本仓库并在**本仓库根目录**下执行（如已通过方式 1/2 安装，也可替换为对应 skills 目录下的脚本路径）：
 
-直接对仓内自带的脱敏与工程隐患验收夹具运行 `prescan.py`（耗时约 1.3ms，零第三方依赖）：
+```bash
+# 1. 对任意本地项目跑静态预检（输出脱敏 JSON；加 --save 落盘到 ~/.project-grill/<项目名>/prescan.json）
+python skills/project-grill/scripts/prescan.py /path/to/your-project --pretty
+
+# 2. 用内置 Demo 数据一键预览单文件离线 HTML 作战台
+python skills/project-grill/scripts/render_report.py --demo --open
+
+# 3. 查看 render_report.py 的完整输入 JSON 结构（自定义脚本接入时使用）
+python skills/project-grill/scripts/render_report.py --print-schema
+```
+
+> 说明：`prescan.py` 输出的是静态风险与结构证据包，由 Agent 结合源码核验后组装成完整 `report_input.json` 再交给 `render_report.py --project <目标项目目录> --input <json> --open` 渲染；两者不是直接管道串联关系。
+
+<details>
+<summary>展开查看对自带测试夹具 <code>fixtures/fake-secret-demo</code> 运行 <code>prescan.py</code> 的真实脱敏输出（约 1.3ms）</summary>
 
 ```bash
 python skills/project-grill/scripts/prescan.py fixtures/fake-secret-demo --pretty
 ```
-
-实际输出节选（硬编码 API Key 与数据库连接密码均已脱敏，绝不回显原文）：
 
 ```json
 {
@@ -85,69 +207,7 @@ python skills/project-grill/scripts/prescan.py fixtures/fake-secret-demo --prett
 }
 ```
 
-### 2. 完整实测样例与离线 HTML 复盘报告预览
-
-以下为用低成本小模型 `qwen3.7-flash` 对真实全栈 AI 项目（FastAPI + Vue 3 + MySQL + Chroma + LangGraph）跑出的完整实测产物：
-
-- [真实 8 维工程审计报告 + 两栏防吹牛简历改写样例](examples/sample-audit-report.md)
-- [完整 L1 → L2 → L3 面试官连环拷打对话实录](examples/sample-grill-transcript.md)
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/report-dark.png" />
-    <img src="assets/report-light.png" alt="ai-project-grill 交互式 HTML 复盘报告预览：含通过率评级、纯 SVG 8 维雷达图、8 维体检明细与红底源码测谎仪翻车实录卡片" width="100%" />
-  </picture>
-</p>
-
-## 快速安装与使用
-
-### 方式 1：让 AI 助手自动安装（推荐）
-
-直接复制下面这段话发给 Claude Code、Cursor、Codex CLI、Antigravity、Trae 或 WorkBuddy，让 AI 自动匹配当前客户端目录并完成安装：
-
-```text
-请帮我安装 Agent Skill：https://github.com/xqnode/ai-project-grill
-优先使用 `npx skills add xqnode/ai-project-grill -g`；若无 Node.js 或执行受阻，请将仓库克隆到临时目录，把其中的 `skills/project-grill` 子目录完整复制到你当前客户端对应的 skills 目录（保留 `SKILL.md`、`references/` 和 `scripts/`）并清理临时目录，不要在当前项目内留下无关文件。安装完成后确认 `SKILL.md` 已就位，并告诉我当前工具的触发方式。
-```
-
-### 方式 2：一行命令安装为 Agent Skill
-
-通过 [Agent Skills CLI](https://skills.sh) 一键安装：
-
-```bash
-npx skills add xqnode/ai-project-grill
-```
-
-需要跨所有项目全局生效可追加 `-g`（`npx skills add xqnode/ai-project-grill -g`）。安装后在你的项目目录对话窗口中输入 `/project-grill` 即可触发。
-
-### 方式 3：手动克隆或客户端界面导入
-
-如果偏好离线安装或手动管理目录，先克隆仓库：
-
-```bash
-git clone https://github.com/xqnode/ai-project-grill.git
-```
-
-| 客户端 | 推荐安装路径 / 界面导入方式 | 触发方式 |
-| :--- | :--- | :--- |
-| **Claude Code** | 复制 `skills/project-grill` 到 `~/.claude/skills/project-grill` | 输入 `/project-grill` 或直接对话触发 |
-| **Codex CLI / Antigravity / DeepSeek Harness** | 复制 `skills/project-grill` 到 `~/.agents/skills/project-grill`（或 `~/.dsh/skills/`） | 输入 `/project-grill` 或 `$project-grill` |
-| **Cursor / Trae** | 复制 `skills/project-grill` 到 `.cursor/skills/` 或 `.trae/skills/`；Trae 支持「设置 → 规则和技能 → 技能 → 导入」 | 在对话窗口发送「用 project-grill 审计并拷打当前项目」 |
-| **WorkBuddy** | 复制 `skills/project-grill` 到 `~/.workbuddy/skills/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`）；或在「技能管理 → 导入本地技能包」导入 | 刷新技能后直接对话触发 |
-
-### 方式 4：独立 CLI 静态预检与报告渲染
-
-仅需 Python 3.10+，零第三方依赖，可单独运行或接入本地自检流程：
-
-```bash
-# 1. 运行静态预检并输出紧凑 JSON（加 --save 落盘到 ~/.project-grill/<项目名>/）
-python skills/project-grill/scripts/prescan.py /path/to/your-project --pretty
-
-# 2. 一键预览内置 Demo 交互式 HTML 复盘报告
-python skills/project-grill/scripts/render_report.py --demo --open
-```
-
-如果当前工具暂不支持 `SKILL.md` 目录，直接复制 [prompts/standalone-ide-rule.md](prompts/standalone-ide-rule.md) 粘贴到项目规则文件或对话开头即可降级使用。
+</details>
 
 ## 隐私与只读承诺
 
