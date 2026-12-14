@@ -226,7 +226,7 @@ python skills/project-grill/scripts/prescan.py fixtures/fake-secret-demo --prett
 <details>
 <summary>展开查看 8 维审计要点与对应公开延伸参考</summary>
 
-> 延伸链接指向站内公开工程题库与实战对照章节（公开区登录可读，不强制消费）。
+> 延伸链接指向站内公开工程题库与免费实战对照章节（公开区与试读节登录可读，进阶解析与完整源码按站内规则开放，不强制消费）。
 
 | 审计维度 | 常见工程隐患 | 延伸参考 |
 | :--- | :--- | :--- |

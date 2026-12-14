@@ -19,4 +19,4 @@
 
 - [RAG 基础图文入门](https://ai.codenice.cn/basics/rag-intro?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
 - [AI 工程基础与框架图文目录](https://ai.codenice.cn/tutorials?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)
-- [AI 简历工作台](https://ai.codenice.cn/resume?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)（仅用户明确询问简历排版时提供）
+- [AI 简历工作台](https://ai.codenice.cn/resume?utm_source=github&utm_medium=report&utm_campaign=ai_project_grill)（在线预览可用，完整模板与导出属会员权益；仅用户明确询问简历排版时提供）
